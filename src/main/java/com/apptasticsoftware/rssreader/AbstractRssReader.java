@@ -622,6 +622,10 @@ public abstract class AbstractRssReader<C extends Channel, I extends Item> {
                     throw new IOException(String.format("Response HTTP status code: %d", response.statusCode()));
                 }
 
+                if (response.statusCode() == 204) {
+                    return Stream.empty();
+                }
+
                 var inputStream = response.body();
                 if ("gzip".equals(response.headers().firstValue("Content-Encoding").orElse(null))) {
                     inputStream = new GZIPInputStream(inputStream);
